@@ -21,6 +21,7 @@ def test_read_ranged_summ_expt():
     assert data is not None
     assert isinstance(data, RangedSummarizedExperiment)
     assert data.shape == (200, 6)
+    assert list(data.get_row_data().column_names) == ["feature_id"]
 
 
 def test_read_se_errors():
@@ -39,6 +40,7 @@ def test_se_empty_assays_and_fallback():
     import tempfile
 
     import numpy as np
+    from biocframe import BiocFrame
     from genomicranges import GenomicRanges
     from iranges import IRanges
     from summarizedexperiment import RangedSummarizedExperiment, SummarizedExperiment
@@ -77,7 +79,12 @@ def test_se_empty_assays_and_fallback():
 
     rse = RangedSummarizedExperiment(
         assays={"counts": np.ones((2, 2))},
-        row_ranges=GenomicRanges(seqnames=["chr1", "chr2"], ranges=IRanges(start=[1, 2], width=[10, 20])),
+        row_ranges=GenomicRanges(
+            seqnames=["chr1", "chr2"],
+            ranges=IRanges(start=[1, 2], width=[10, 20]),
+            names=["g1", "g2"],
+            mcols=BiocFrame({"symbol": ["A", "B"]}),
+        ),
     )
     rse.get_metadata = lambda: rse.metadata
 
@@ -88,6 +95,8 @@ def test_se_empty_assays_and_fallback():
             write_rds(rse, path)
             recreated = read_rds(path)
             assert isinstance(recreated, RangedSummarizedExperiment)
+            assert list(recreated.get_row_data().column_names) == ["symbol"]
+            assert list(recreated.row_names) == ["g1", "g2"]
         finally:
             if os.path.exists(path):
                 os.unlink(path)

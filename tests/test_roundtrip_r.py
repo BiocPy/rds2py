@@ -317,3 +317,39 @@ def test_roundtrip_r_singlecellexperiment_sparse_assay():
     finally:
         if os.path.exists(path):
             os.unlink(path)
+
+
+def test_read_r_rowdata_and_rownames():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        se_path = os.path.join(tmpdir, "se.rds")
+        rse_path = os.path.join(tmpdir, "rse.rds")
+        sce_path = os.path.join(tmpdir, "sce.rds")
+        sce_gr_path = os.path.join(tmpdir, "sce_gr.rds")
+
+        script = f"""
+        suppressPackageStartupMessages(library(SingleCellExperiment))
+        m  <- matrix(1:6, 3, dimnames = list(paste0("g", 1:3), paste0("c", 1:2)))
+        rd <- DataFrame(symbol = c("A", "B", "C"), n = 1:3)
+        gr <- GRanges("chr1", IRanges(1:3, width = 10), symbol = c("A", "B", "C"), n = 1:3)
+        names(gr) <- paste0("g", 1:3)
+
+        saveRDS(SummarizedExperiment(list(counts = m), rowData = rd), "{se_path}")
+        saveRDS(as(SummarizedExperiment(list(counts = m), rowData = rd), "RangedSummarizedExperiment"), "{rse_path}")
+        saveRDS(SingleCellExperiment(list(counts = m), rowData = rd), "{sce_path}")
+        saveRDS(SingleCellExperiment(list(counts = m), rowRanges = gr), "{sce_gr_path}")
+        """
+        run_r_script(script)
+
+        for path, expected_cls in [
+            (se_path, SummarizedExperiment),
+            (rse_path, RangedSummarizedExperiment),
+            (sce_path, SingleCellExperiment),
+            (sce_gr_path, SingleCellExperiment),
+        ]:
+            obj = read_rds(path)
+            assert isinstance(obj, expected_cls)
+            assert list(obj.get_row_data().column_names) == ["symbol", "n"]
+            assert list(obj.get_row_data()["symbol"]) == ["A", "B", "C"]
+            assert list(obj.get_row_data()["n"]) == [1, 2, 3]
+            assert list(obj.row_names) == ["g1", "g2", "g3"]
+            assert list(obj.column_names) == ["c1", "c2"]
