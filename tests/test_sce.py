@@ -13,6 +13,9 @@ def test_read_sce():
     assert data is not None
     assert isinstance(data, SingleCellExperiment)
     assert data.shape == (100, 100)
+    assert data.row_names is not None
+    assert len(data.row_names) == 100
+    assert data.row_names[0] == "0610007P14Rik"
 
 
 def test_read_sce_errors():

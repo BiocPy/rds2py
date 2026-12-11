@@ -85,6 +85,8 @@ def read_single_cell_experiment(robject: dict, **kwargs):
         row_data=_rse.row_data,
         column_data=_rse.column_data,
         row_ranges=_rse.row_ranges,
+        row_names=_rse.row_names,
+        column_names=_rse.column_names,
         alternative_experiments=robj_alt_exps,
         reduced_dims=robj_reduced_dims,
     )

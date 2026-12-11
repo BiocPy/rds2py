@@ -65,6 +65,9 @@ def read_genomic_ranges(robject: dict, **kwargs):
         _tmp_names = robject["attributes"]["NAMES"]
         _gr_names = None if _tmp_names is None else _dispatcher(_tmp_names, **kwargs)
 
+    if _gr_names is None and _range_names is not None:
+        _gr_names = _range_names
+
     return GenomicRanges(
         seqnames=_seqnames,
         ranges=_ranges,
