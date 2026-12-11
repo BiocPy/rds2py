@@ -14,7 +14,7 @@ def test_compressed_lists_int():
     assert len(obj) > 0
 
     assert isinstance(obj, clist.CompressedIntegerList)
-    assert obj.to_list() == [[11, 12], [None], [3, 2, 1, 0, -1, -2]]
+    assert [list(x) for x in obj.to_list()] == [[11, 12], [None], [3, 2, 1, 0, -1, -2]]
 
 
 def test_compressed_lists_char():
@@ -24,7 +24,7 @@ def test_compressed_lists_char():
     assert len(obj) > 0
 
     assert isinstance(obj, clist.CompressedCharacterList)
-    assert obj.to_list() == [["A", "B", "C", "D", "E"], ["T", "U", "V", "W", "X"]]
+    assert [list(x) for x in obj.to_list()] == [["A", "B", "C", "D", "E"], ["T", "U", "V", "W", "X"]]
 
 
 def test_compressed_lists_floats():
@@ -34,7 +34,7 @@ def test_compressed_lists_floats():
     assert len(obj) > 0
 
     assert isinstance(obj, clist.CompressedFloatList)
-    assert obj.to_list() == [[11.1], [12.2], [13.3], [14.4], [15.5]]
+    assert [list(x) for x in obj.to_list()] == [[11.1], [12.2], [13.3], [14.4], [15.5]]
 
 
 def test_compressed_lists_bool():
@@ -44,7 +44,7 @@ def test_compressed_lists_bool():
     assert len(obj) > 0
 
     assert isinstance(obj, clist.CompressedBooleanList)
-    assert obj.to_list() == [[True], [False], [True]]
+    assert [list(x) for x in obj.to_list()] == [[True], [False], [True]]
 
 
 def test_compressed_lists_dframe():
