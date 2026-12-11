@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 0.10.0 - 0.10.5
+## Version 0.10.0 - 0.10.6
 
 - Added methods to write to RDS/RData files.
 - Supports atomic types, generic dictionaries/lists, and **BiocPy objects**.
@@ -9,6 +9,7 @@
 - Implement `save_rds` generic for sparse matrix formats (csc, csr and coo).
 - Implement `save_rds` for NumPy scalars.
 - Added `register_parser` decorator to dynamically register custom R-to-Python class parser functions.
+- Fixed bug where rowdata gets dropped in RSE/SCE rds objects.
 
 ## Version 0.9.0 - 0.9.1
 
