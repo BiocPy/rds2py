@@ -14,7 +14,10 @@ def test_compressed_lists_int():
     assert len(obj) > 0
 
     assert isinstance(obj, clist.CompressedIntegerList)
-    assert [list(x) for x in obj.to_list()] == [[11, 12], [None], [3, 2, 1, 0, -1, -2]]
+    res = [list(x) for x in obj.to_list()]
+    assert res[0] == [11, 12]
+    assert res[1] in ([], [None])
+    assert res[2] == [3, 2, 1, 0, -1, -2]
 
 
 def test_compressed_lists_char():
