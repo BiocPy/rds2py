@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>rds2py.PyRdaReader - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>rds2py.PyRdaReader - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="../../index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -234,27 +235,27 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for rds2py.PyRdaReader</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Low-level interface for reading RData files.</span>
+<span></span><span class="sd">"""Low-level interface for reading RData files.</span>
 
 <span class="sd">This module provides the core functionality for parsing RData (.RData/.rda) files</span>
 <span class="sd">and converting them into dictionary representations that can be further processed</span>
 <span class="sd">by higher-level functions.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.lib_rds_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">RdaObject</span><span class="p">,</span> <span class="n">RdsReader</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.PyRdsReader</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyRdsParser</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 
 
 <div class="viewcode-block" id="PyRdaParserError">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdaReader.PyRdaParserError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PyRdaParserError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised for errors during RData parsing.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Exception raised for errors during RData parsing."""</span>
 
     <span class="k">pass</span></div>
 
@@ -263,7 +264,7 @@
 <div class="viewcode-block" id="PyRdaParser">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdaReader.PyRdaParser">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PyRdaParser</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parser for reading RData files.</span>
+<span class="w">    </span><span class="sd">"""Parser for reading RData files.</span>
 
 <span class="sd">    This class provides low-level access to RData file contents, handling the binary</span>
 <span class="sd">    format and converting it into Python data structures. It reuses the same</span>
@@ -272,52 +273,52 @@
 <span class="sd">    Attributes:</span>
 <span class="sd">        rda_object:</span>
 <span class="sd">            Internal representation of the RData file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the parser.</span>
+<span class="w">        </span><span class="sd">"""Initialize the parser.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            file_path:</span>
 <span class="sd">                Path to the RData file to be read.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">rda_object</span> <span class="o">=</span> <span class="n">RdaObject</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdaParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error initializing &#39;PyRdaParser&#39;: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyRdaParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error initializing 'PyRdaParser': </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="PyRdaParser.get_object_names">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdaReader.PyRdaParser.get_object_names">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_object_names</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the names of all objects stored in the RData file.</span>
+<span class="w">        </span><span class="sd">"""Get the names of all objects stored in the RData file.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A list of object names (strings).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rda_object</span><span class="o">.</span><span class="n">get_object_names</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="PyRdaParser.get_object_count">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdaReader.PyRdaParser.get_object_count">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_object_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the number of objects stored in the RData file.</span>
+<span class="w">        </span><span class="sd">"""Get the number of objects stored in the RData file.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Number of objects.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rda_object</span><span class="o">.</span><span class="n">get_object_count</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="PyRdaParser.parse">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdaReader.PyRdaParser.parse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse all objects in the RData file.</span>
+<span class="w">        </span><span class="sd">"""Parse all objects in the RData file.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A dictionary mapping object names to their parsed representations.</span>
 <span class="sd">            Each value has the same structure as the output of</span>
 <span class="sd">            :py:meth:`~rds2py.PyRdsReader.PyRdsParser.parse`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">helper</span> <span class="o">=</span> <span class="n">_RdsProcessorHelper</span><span class="p">()</span>
 
@@ -325,18 +326,18 @@
             <span class="n">names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object_names</span><span class="p">()</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
                 <span class="n">reader</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rda_object</span><span class="o">.</span><span class="n">get_object_by_index</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-                <span class="n">key</span> <span class="o">=</span> <span class="n">name</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;__unnamed_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="n">key</span> <span class="o">=</span> <span class="n">name</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"__unnamed_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span>
                 <span class="n">result</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">helper</span><span class="o">.</span><span class="n">_process_object</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
 
             <span class="k">return</span> <span class="n">result</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdaParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing RData file: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="n">PyRdaParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing RData file: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="PyRdaParser.parse_object">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdaReader.PyRdaParser.parse_object">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse_object</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse a single named object from the RData file.</span>
+<span class="w">        </span><span class="sd">"""Parse a single named object from the RData file.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name:</span>
@@ -344,19 +345,19 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A dictionary containing the parsed data for the requested object.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">helper</span> <span class="o">=</span> <span class="n">_RdsProcessorHelper</span><span class="p">()</span>
             <span class="n">reader</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rda_object</span><span class="o">.</span><span class="n">get_object_by_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">helper</span><span class="o">.</span><span class="n">_process_object</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdaParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing object &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="n">PyRdaParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing object '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 </div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_RdsProcessorHelper</span><span class="p">(</span><span class="n">PyRdsParser</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper that reuses PyRdsParser&#39;s object processing without requiring a file.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Helper that reuses PyRdsParser's object processing without requiring a file."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">R_MIN</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2147483648</span>
@@ -395,7 +396,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ed973197"></script>
+</div><script src="../../_static/documentation_options.js?v=49efb58e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

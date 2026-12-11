@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Custom Serialization and Deserialization Guide" href="custom_serialization.html"><link rel="prev" title="rds2py" href="readme.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Tutorial: Getting Started with rds2py - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Tutorial: Getting Started with rds2py - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -250,13 +251,13 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rds2py</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_rds</span><span class="p">,</span> <span class="n">read_rda</span>
 
 <span class="c1"># 1. Read a single R object from an RDS file</span>
-<span class="n">my_object</span> <span class="o">=</span> <span class="n">read_rds</span><span class="p">(</span><span class="s2">&quot;path/to/file.rds&quot;</span><span class="p">)</span>
+<span class="n">my_object</span> <span class="o">=</span> <span class="n">read_rds</span><span class="p">(</span><span class="s2">"path/to/file.rds"</span><span class="p">)</span>
 
 <span class="c1"># 2. Read all objects from an RData workspace file</span>
 <span class="c1"># This returns a dictionary mapping variable names to their Python counterparts</span>
-<span class="n">workspace</span> <span class="o">=</span> <span class="n">read_rda</span><span class="p">(</span><span class="s2">&quot;path/to/file.rda&quot;</span><span class="p">)</span>
+<span class="n">workspace</span> <span class="o">=</span> <span class="n">read_rda</span><span class="p">(</span><span class="s2">"path/to/file.rda"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">workspace</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loaded object: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loaded object: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><em>Note: If you need an RDS file to experiment with, you can download some pre-made test files from <a class="reference external" href="https://github.com/jkanche/random-test-files/releases">single-cell-test-files</a>.</em></p>
@@ -272,22 +273,22 @@
 
 <span class="c1"># 1. Save a NumPy array as an RDS integer vector</span>
 <span class="n">data_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
-<span class="n">write_rds</span><span class="p">(</span><span class="n">data_array</span><span class="p">,</span> <span class="s2">&quot;vector.rds&quot;</span><span class="p">)</span>
+<span class="n">write_rds</span><span class="p">(</span><span class="n">data_array</span><span class="p">,</span> <span class="s2">"vector.rds"</span><span class="p">)</span>
 
 <span class="c1"># 2. Save a Bioconductor GenomicRanges S4 object</span>
 <span class="n">gr</span> <span class="o">=</span> <span class="n">GenomicRanges</span><span class="p">(</span>
-    <span class="n">seqnames</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr1&quot;</span><span class="p">,</span> <span class="s2">&quot;chr2&quot;</span><span class="p">],</span>
+    <span class="n">seqnames</span><span class="o">=</span><span class="p">[</span><span class="s2">"chr1"</span><span class="p">,</span> <span class="s2">"chr2"</span><span class="p">],</span>
     <span class="n">ranges</span><span class="o">=</span><span class="n">IRanges</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">]),</span>
-    <span class="n">strand</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;+&quot;</span><span class="p">,</span> <span class="s2">&quot;-&quot;</span><span class="p">]</span>
+    <span class="n">strand</span><span class="o">=</span><span class="p">[</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">]</span>
 <span class="p">)</span>
-<span class="n">write_rds</span><span class="p">(</span><span class="n">gr</span><span class="p">,</span> <span class="s2">&quot;granges.rds&quot;</span><span class="p">)</span>
+<span class="n">write_rds</span><span class="p">(</span><span class="n">gr</span><span class="p">,</span> <span class="s2">"granges.rds"</span><span class="p">)</span>
 
 <span class="c1"># 3. Save multiple objects to an RData workspace file</span>
 <span class="n">workspace_objects</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;my_data&quot;</span><span class="p">:</span> <span class="n">data_array</span><span class="p">,</span>
-    <span class="s2">&quot;my_ranges&quot;</span><span class="p">:</span> <span class="n">gr</span>
+    <span class="s2">"my_data"</span><span class="p">:</span> <span class="n">data_array</span><span class="p">,</span>
+    <span class="s2">"my_ranges"</span><span class="p">:</span> <span class="n">gr</span>
 <span class="p">}</span>
-<span class="n">write_rda</span><span class="p">(</span><span class="n">workspace_objects</span><span class="p">,</span> <span class="s2">&quot;workspace.rda&quot;</span><span class="p">)</span>
+<span class="n">write_rda</span><span class="p">(</span><span class="n">workspace_objects</span><span class="p">,</span> <span class="s2">"workspace.rda"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -300,12 +301,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">rds2py.read_granges</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_genomic_ranges</span>
 
 <span class="c1"># Parse the RDS file into a raw nested dictionary representation</span>
-<span class="n">raw_representation</span> <span class="o">=</span> <span class="n">parse_rds</span><span class="p">(</span><span class="s2">&quot;path/to/file.rds&quot;</span><span class="p">)</span>
+<span class="n">raw_representation</span> <span class="o">=</span> <span class="n">parse_rds</span><span class="p">(</span><span class="s2">"path/to/file.rds"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">raw_representation</span><span class="p">)</span>
 
 <span class="c1"># If you know the underlying S4 class is a GRanges object,</span>
 <span class="c1"># you can use a parser directly:</span>
-<span class="k">if</span> <span class="n">raw_representation</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;class_name&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;GRanges&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="n">raw_representation</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class_name"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"GRanges"</span><span class="p">:</span>
     <span class="n">gr</span> <span class="o">=</span> <span class="n">read_genomic_ranges</span><span class="p">(</span><span class="n">raw_representation</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">gr</span><span class="p">)</span>
 </pre></div>
@@ -445,7 +446,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=ed973197"></script>
+</div><script src="_static/documentation_options.js?v=49efb58e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

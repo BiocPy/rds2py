@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Tutorial: Getting Started with rds2py" href="tutorial.html"><link rel="prev" title="rds2py: R Serialization Formats in Python" href="index.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>rds2py - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>rds2py - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -265,10 +266,10 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rds2py</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_rds</span><span class="p">,</span> <span class="n">read_rda</span>
 
 <span class="c1"># Read an RDS file (returns a Python/BiocPy object or dict)</span>
-<span class="n">data</span> <span class="o">=</span> <span class="n">read_rds</span><span class="p">(</span><span class="s2">&quot;path/to/file.rds&quot;</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">read_rds</span><span class="p">(</span><span class="s2">"path/to/file.rds"</span><span class="p">)</span>
 
 <span class="c1"># Read objects from an RData workspace file (returns a dictionary of objects)</span>
-<span class="n">workspace</span> <span class="o">=</span> <span class="n">read_rda</span><span class="p">(</span><span class="s2">&quot;path/to/workspace.rda&quot;</span><span class="p">)</span>
+<span class="n">workspace</span> <span class="o">=</span> <span class="n">read_rda</span><span class="p">(</span><span class="s2">"path/to/workspace.rda"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>If <code class="docutils literal notranslate"><span class="pre">rds2py</span></code> encounters an S4 class or complex R structure it doesn’t have a parser registered for, it falls back to returning a dictionary so you don’t lose any data.</p>
@@ -282,15 +283,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">iranges</span><span class="w"> </span><span class="kn">import</span> <span class="n">IRanges</span>
 
 <span class="c1"># 1. Write an atomic NumPy array</span>
-<span class="n">write_rds</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="s2">&quot;array.rds&quot;</span><span class="p">)</span>
+<span class="n">write_rds</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="s2">"array.rds"</span><span class="p">)</span>
 
 <span class="c1"># 2. Write a complex Bioconductor GenomicRanges object</span>
-<span class="n">gr</span> <span class="o">=</span> <span class="n">GenomicRanges</span><span class="p">(</span><span class="n">seqnames</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr1&quot;</span><span class="p">,</span> <span class="s2">&quot;chr2&quot;</span><span class="p">],</span> <span class="n">ranges</span><span class="o">=</span><span class="n">IRanges</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">]),</span> <span class="n">strand</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;+&quot;</span><span class="p">,</span> <span class="s2">&quot;-&quot;</span><span class="p">])</span>
-<span class="n">write_rds</span><span class="p">(</span><span class="n">gr</span><span class="p">,</span> <span class="s2">&quot;genomic_ranges.rds&quot;</span><span class="p">)</span>
+<span class="n">gr</span> <span class="o">=</span> <span class="n">GenomicRanges</span><span class="p">(</span><span class="n">seqnames</span><span class="o">=</span><span class="p">[</span><span class="s2">"chr1"</span><span class="p">,</span> <span class="s2">"chr2"</span><span class="p">],</span> <span class="n">ranges</span><span class="o">=</span><span class="n">IRanges</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">]),</span> <span class="n">strand</span><span class="o">=</span><span class="p">[</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">])</span>
+<span class="n">write_rds</span><span class="p">(</span><span class="n">gr</span><span class="p">,</span> <span class="s2">"genomic_ranges.rds"</span><span class="p">)</span>
 
 <span class="c1"># 3. Write multiple Python objects into a single RData workspace</span>
-<span class="n">objects</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;my_array&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">]),</span> <span class="s2">&quot;my_granges&quot;</span><span class="p">:</span> <span class="n">gr</span><span class="p">}</span>
-<span class="n">write_rda</span><span class="p">(</span><span class="n">objects</span><span class="p">,</span> <span class="s2">&quot;workspace.rda&quot;</span><span class="p">)</span>
+<span class="n">objects</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"my_array"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">]),</span> <span class="s2">"my_granges"</span><span class="p">:</span> <span class="n">gr</span><span class="p">}</span>
+<span class="n">write_rda</span><span class="p">(</span><span class="n">objects</span><span class="p">,</span> <span class="s2">"workspace.rda"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -299,11 +300,11 @@
 <p>For custom R classes or S4 structures, you can register custom parser functions dynamically using the <code class="docutils literal notranslate"><span class="pre">register_parser</span></code> decorator:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">rds2py</span>
 
-<span class="nd">@rds2py</span><span class="o">.</span><span class="n">register_parser</span><span class="p">(</span><span class="s2">&quot;MyCustomRClass&quot;</span><span class="p">)</span>
+<span class="nd">@rds2py</span><span class="o">.</span><span class="n">register_parser</span><span class="p">(</span><span class="s2">"MyCustomRClass"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_my_custom_class</span><span class="p">(</span><span class="n">robject</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="c1"># Construct your custom Python representation from the raw RDS dictionary</span>
-    <span class="n">value</span> <span class="o">=</span> <span class="n">robject</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;coerced&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">robject</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"coerced"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span>
 </pre></div>
 </div>
 <p>You can also parse the raw RDS structure into Python dictionary representations using <code class="docutils literal notranslate"><span class="pre">parse_rds</span></code>/<code class="docutils literal notranslate"><span class="pre">parse_rda</span></code> and apply your custom deserializers:</p>
@@ -311,11 +312,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">rds2py.read_granges</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_genomic_ranges</span>
 
 <span class="c1"># 1. Parse into a raw dictionary representation of the RDS tree</span>
-<span class="n">raw_dict</span> <span class="o">=</span> <span class="n">parse_rds</span><span class="p">(</span><span class="s2">&quot;path/to/file.rds&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">raw_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>  <span class="c1"># [&#39;type&#39;, &#39;class_name&#39;, &#39;attributes&#39;, &#39;data&#39;, ...]</span>
+<span class="n">raw_dict</span> <span class="o">=</span> <span class="n">parse_rds</span><span class="p">(</span><span class="s2">"path/to/file.rds"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">raw_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>  <span class="c1"># ['type', 'class_name', 'attributes', 'data', ...]</span>
 
 <span class="c1"># 2. Build or invoke custom parser logic</span>
-<span class="k">if</span> <span class="n">raw_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;class_name&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;GRanges&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="n">raw_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class_name"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"GRanges"</span><span class="p">:</span>
     <span class="n">gr</span> <span class="o">=</span> <span class="n">read_genomic_ranges</span><span class="p">(</span><span class="n">raw_dict</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">gr</span><span class="p">)</span>
 </pre></div>
@@ -333,9 +334,9 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_serialize_custom</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">MyCustomClass</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="c1"># Construct the raw RDS dictionary representation expected by rds2cpp</span>
     <span class="n">converted</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;integer&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">value</span><span class="p">],</span>
-        <span class="s2">&quot;attributes&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;class&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;string&quot;</span><span class="p">,</span> <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;MyCustomRClass&quot;</span><span class="p">]}},</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"integer"</span><span class="p">,</span>
+        <span class="s2">"data"</span><span class="p">:</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">value</span><span class="p">],</span>
+        <span class="s2">"attributes"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"MyCustomRClass"</span><span class="p">]}},</span>
     <span class="p">}</span>
 
     <span class="c1"># Optionally save if path is provided, otherwise return representation</span>
@@ -498,7 +499,7 @@ information on PyScaffold see <a class="reference external" href="https://pyscaf
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=ed973197"></script>
+</div><script src="_static/documentation_options.js?v=49efb58e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

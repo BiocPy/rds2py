@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Contributing" href="contributing.html"><link rel="prev" title="Tutorial: Getting Started with rds2py" href="tutorial.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Custom Serialization and Deserialization Guide - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Custom Serialization and Deserialization Guide - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -284,13 +285,13 @@
 
     <span class="c1"># 1. Structure the Python object into the expected R dictionary format</span>
     <span class="n">converted</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;S4&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;class_name&quot;</span><span class="p">:</span> <span class="s2">&quot;MyCustomRClass&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;package_name&quot;</span><span class="p">:</span> <span class="s2">&quot;MyRPackage&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;attributes&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"S4"</span><span class="p">,</span>
+        <span class="s2">"class_name"</span><span class="p">:</span> <span class="s2">"MyCustomRClass"</span><span class="p">,</span>
+        <span class="s2">"package_name"</span><span class="p">:</span> <span class="s2">"MyRPackage"</span><span class="p">,</span>
+        <span class="s2">"attributes"</span><span class="p">:</span> <span class="p">{</span>
             <span class="c1"># Recursively call save_rds to serialize internal elements</span>
-            <span class="s2">&quot;featureName&quot;</span><span class="p">:</span> <span class="n">save_rds</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
-            <span class="s2">&quot;featureValues&quot;</span><span class="p">:</span> <span class="n">save_rds</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">values</span><span class="p">),</span>
+            <span class="s2">"featureName"</span><span class="p">:</span> <span class="n">save_rds</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
+            <span class="s2">"featureValues"</span><span class="p">:</span> <span class="n">save_rds</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">values</span><span class="p">),</span>
         <span class="p">},</span>
     <span class="p">}</span>
 
@@ -320,13 +321,13 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">read_my_custom_class</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MyFeature</span><span class="p">:</span>
     <span class="c1"># 1. Verify the incoming R class name</span>
     <span class="n">cls_name</span> <span class="o">=</span> <span class="n">get_class</span><span class="p">(</span><span class="n">robject</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">cls_name</span> <span class="o">!=</span> <span class="s2">&quot;MyCustomRClass&quot;</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Expected class &#39;MyCustomRClass&#39;, but received &#39;</span><span class="si">{</span><span class="n">cls_name</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cls_name</span> <span class="o">!=</span> <span class="s2">"MyCustomRClass"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected class 'MyCustomRClass', but received '</span><span class="si">{</span><span class="n">cls_name</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
 
     <span class="c1"># 2. Extract and parse the slots recursively</span>
     <span class="c1"># We call the internal _dispatcher helper to parse child structures</span>
-    <span class="n">feature_name</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;featureName&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">feature_values</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;featureValues&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">feature_name</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"featureName"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">feature_values</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"featureValues"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="c1"># 3. Instantiate and return your custom Python class</span>
     <span class="k">return</span> <span class="n">MyFeature</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">feature_values</span><span class="p">))</span>
@@ -339,7 +340,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rds2py.generics</span><span class="w"> </span><span class="kn">import</span> <span class="n">REGISTRY</span>
 
 <span class="c1"># Register our custom deserializer in the global map</span>
-<span class="n">REGISTRY</span><span class="p">[</span><span class="s2">&quot;MyCustomRClass&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">read_my_custom_class</span>
+<span class="n">REGISTRY</span><span class="p">[</span><span class="s2">"MyCustomRClass"</span><span class="p">]</span> <span class="o">=</span> <span class="n">read_my_custom_class</span>
 </pre></div>
 </div>
 </section>
@@ -353,10 +354,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">rds2py</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_rds</span><span class="p">,</span> <span class="n">read_rds</span>
 
 <span class="c1"># 1. Create a custom instance</span>
-<span class="n">feature</span> <span class="o">=</span> <span class="n">MyFeature</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;expression_level&quot;</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
+<span class="n">feature</span> <span class="o">=</span> <span class="n">MyFeature</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"expression_level"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
 
 <span class="c1"># 2. Serialize to a temporary RDS file</span>
-<span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.rds&quot;</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+<span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">".rds"</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">tmp</span><span class="o">.</span><span class="n">name</span>
 
 <span class="k">try</span><span class="p">:</span>
@@ -368,9 +369,9 @@
 
     <span class="c1"># 3. Verify that the roundtrip correctly recreated the custom class</span>
     <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">recreated</span><span class="p">,</span> <span class="n">MyFeature</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">recreated</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;expression_level&quot;</span>
+    <span class="k">assert</span> <span class="n">recreated</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"expression_level"</span>
     <span class="k">assert</span> <span class="n">recreated</span><span class="o">.</span><span class="n">values</span> <span class="o">==</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Roundtrip validation successful!&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Roundtrip validation successful!"</span><span class="p">)</span>
 <span class="k">finally</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
@@ -457,7 +458,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=ed973197"></script>
+</div><script src="_static/documentation_options.js?v=49efb58e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

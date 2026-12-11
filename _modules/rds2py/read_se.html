@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>rds2py.read_se - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>rds2py.read_se - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="../../index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -234,19 +235,19 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for rds2py.read_se</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Functions for parsing Bioconductor `SummarizedExperiment` objects.</span>
+<span></span><span class="sd">"""Functions for parsing Bioconductor `SummarizedExperiment` objects.</span>
 
-<span class="sd">This module provides parsers for converting Bioconductor&#39;s `SummarizedExperiment`</span>
+<span class="sd">This module provides parsers for converting Bioconductor's `SummarizedExperiment`</span>
 <span class="sd">objects into their Python equivalents.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.generics</span><span class="w"> </span><span class="kn">import</span> <span class="n">_dispatcher</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.rdsutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_class</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.read_matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">MatrixWrapper</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_sanitize_empty_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">nrows</span><span class="p">):</span>
@@ -272,7 +273,7 @@
 <div class="viewcode-block" id="read_summarized_experiment">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.read_se.read_summarized_experiment">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_summarized_experiment</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an R SummarizedExperiment to Python</span>
+<span class="w">    </span><span class="sd">"""Convert an R SummarizedExperiment to Python</span>
 <span class="sd">    :py:class:`~summarizedexperiment.SummarizedExperiment.SummarizedExperiment`.</span>
 
 <span class="sd">    Args:</span>
@@ -284,36 +285,44 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A `SummarizedExperiment` from the R object.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">_cls</span> <span class="o">=</span> <span class="n">get_class</span><span class="p">(</span><span class="n">robject</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;SummarizedExperiment&quot;</span><span class="p">]:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;`robject` does not contain a &#39;SummarizedExperiment&#39; object, contains `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"SummarizedExperiment"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"`robject` does not contain a 'SummarizedExperiment' object, contains `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`."</span><span class="p">)</span>
 
     <span class="c1"># parse assays  names</span>
     <span class="n">robj_asys</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">assay_dims</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">assays_node</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;assays&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">assays_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">assays_node</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">&quot;null&quot;</span><span class="p">:</span>
+    <span class="n">assays_node</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assays"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">assays_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">assays_node</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"null"</span><span class="p">:</span>
         <span class="n">asy_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
             <span class="n">_dispatcher</span><span class="p">(</span>
-                <span class="n">assays_node</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;data&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;listData&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;names&quot;</span><span class="p">],</span>
+                <span class="n">assays_node</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"data"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"listData"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"names"</span><span class="p">],</span>
                 <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">asyname</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">asy_names</span><span class="p">):</span>
-            <span class="n">idx_asy</span> <span class="o">=</span> <span class="n">assays_node</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;data&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;listData&quot;</span><span class="p">][</span><span class="s2">&quot;data&quot;</span><span class="p">][</span><span class="n">idx</span><span class="p">]</span>
+            <span class="n">idx_asy</span> <span class="o">=</span> <span class="n">assays_node</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"data"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"listData"</span><span class="p">][</span><span class="s2">"data"</span><span class="p">][</span><span class="n">idx</span><span class="p">]</span>
 
             <span class="n">robj_asys</span><span class="p">[</span><span class="n">asyname</span><span class="p">]</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">idx_asy</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">assay_dims</span> <span class="o">==</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">robj_asys</span><span class="p">[</span><span class="n">asyname</span><span class="p">],</span> <span class="s2">&quot;shape&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">assay_dims</span> <span class="o">==</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">robj_asys</span><span class="p">[</span><span class="n">asyname</span><span class="p">],</span> <span class="s2">"shape"</span><span class="p">):</span>
                 <span class="n">assay_dims</span> <span class="o">=</span> <span class="n">robj_asys</span><span class="p">[</span><span class="n">asyname</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>
 
     <span class="c1"># parse coldata</span>
-    <span class="n">robj_coldata</span> <span class="o">=</span> <span class="n">_sanitize_empty_frame</span><span class="p">(</span><span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;colData&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">),</span> <span class="n">assay_dims</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">robj_coldata</span> <span class="o">=</span> <span class="n">_sanitize_empty_frame</span><span class="p">(</span><span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"colData"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">),</span> <span class="n">assay_dims</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 
     <span class="c1"># parse rowdata</span>
-    <span class="n">robj_rowdata</span> <span class="o">=</span> <span class="n">_sanitize_empty_frame</span><span class="p">(</span><span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;elementMetadata&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">),</span> <span class="n">assay_dims</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">robj_rowdata</span> <span class="o">=</span> <span class="n">_sanitize_empty_frame</span><span class="p">(</span><span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"elementMetadata"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">),</span> <span class="n">assay_dims</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="c1"># parse rownames</span>
+    <span class="n">robj_rownames</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">names_node</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NAMES"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">names_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">names_node</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"null"</span><span class="p">:</span>
+        <span class="n">_tmp_rownames</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">names_node</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_tmp_rownames</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">robj_rownames</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_tmp_rownames</span><span class="p">)</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">summarizedexperiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">SummarizedExperiment</span>
 
@@ -321,6 +330,7 @@
         <span class="n">assays</span><span class="o">=</span><span class="n">_sanitize_assays</span><span class="p">(</span><span class="n">robj_asys</span><span class="p">),</span>
         <span class="n">row_data</span><span class="o">=</span><span class="n">robj_rowdata</span><span class="p">,</span>
         <span class="n">column_data</span><span class="o">=</span><span class="n">robj_coldata</span><span class="p">,</span>
+        <span class="n">row_names</span><span class="o">=</span><span class="n">robj_rownames</span><span class="p">,</span>
     <span class="p">)</span></div>
 
 
@@ -328,7 +338,7 @@
 <div class="viewcode-block" id="read_ranged_summarized_experiment">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.read_se.read_ranged_summarized_experiment">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_ranged_summarized_experiment</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an R RangedSummarizedExperiment to its Python equivalent.</span>
+<span class="w">    </span><span class="sd">"""Convert an R RangedSummarizedExperiment to its Python equivalent.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -339,28 +349,46 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A Python RangedSummarizedExperiment object.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">_cls</span> <span class="o">=</span> <span class="n">get_class</span><span class="p">(</span><span class="n">robject</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;RangedSummarizedExperiment&quot;</span><span class="p">]:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;`robject` does not contain a &#39;RangedSummarizedExperiment&#39; object, contains `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"RangedSummarizedExperiment"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"`robject` does not contain a 'RangedSummarizedExperiment' object, contains `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`."</span><span class="p">)</span>
 
-    <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;SummarizedExperiment&quot;</span>
+    <span class="n">robject</span><span class="p">[</span><span class="s2">"class_name"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"SummarizedExperiment"</span>
     <span class="n">_se</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="c1"># parse rowRanges</span>
     <span class="n">row_ranges_data</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;rowRanges&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-        <span class="n">row_ranges_data</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;rowRanges&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"rowRanges"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]:</span>
+        <span class="n">row_ranges_data</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"rowRanges"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="c1"># In R, RangedSummarizedExperiment stores rowData in mcols(rowRanges) and rownames in names(rowRanges)</span>
+    <span class="n">row_data</span> <span class="o">=</span> <span class="n">_se</span><span class="o">.</span><span class="n">row_data</span>
+    <span class="n">row_names</span> <span class="o">=</span> <span class="n">_se</span><span class="o">.</span><span class="n">row_names</span>
+    <span class="k">if</span> <span class="n">row_ranges_data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">row_data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">_rr_mcols</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">row_ranges_data</span><span class="p">,</span> <span class="s2">"mcols"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">_rr_mcols</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">_rr_mcols</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">row_ranges_data</span><span class="p">,</span> <span class="s2">"element_metadata"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">_rr_mcols</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">_rr_mcols</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">row_data</span> <span class="o">=</span> <span class="n">_rr_mcols</span>
+
+        <span class="k">if</span> <span class="n">row_names</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_rr_names</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">row_ranges_data</span><span class="p">,</span> <span class="s2">"names"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">_rr_names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">row_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_rr_names</span><span class="p">)</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">summarizedexperiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">RangedSummarizedExperiment</span>
 
     <span class="k">return</span> <span class="n">RangedSummarizedExperiment</span><span class="p">(</span>
         <span class="n">assays</span><span class="o">=</span><span class="n">_se</span><span class="o">.</span><span class="n">assays</span><span class="p">,</span>
-        <span class="n">row_data</span><span class="o">=</span><span class="n">_se</span><span class="o">.</span><span class="n">row_data</span><span class="p">,</span>
+        <span class="n">row_data</span><span class="o">=</span><span class="n">row_data</span><span class="p">,</span>
         <span class="n">column_data</span><span class="o">=</span><span class="n">_se</span><span class="o">.</span><span class="n">column_data</span><span class="p">,</span>
         <span class="n">row_ranges</span><span class="o">=</span><span class="n">row_ranges_data</span><span class="p">,</span>
+        <span class="n">row_names</span><span class="o">=</span><span class="n">row_names</span><span class="p">,</span>
+        <span class="n">column_names</span><span class="o">=</span><span class="n">_se</span><span class="o">.</span><span class="n">column_names</span><span class="p">,</span>
     <span class="p">)</span></div>
 
 </pre></div>
@@ -395,7 +423,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ed973197"></script>
+</div><script src="../../_static/documentation_options.js?v=49efb58e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

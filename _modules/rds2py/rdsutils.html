@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>rds2py.rdsutils - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>rds2py.rdsutils - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="../../index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -234,11 +235,11 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for rds2py.rdsutils</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Utility functions for RDS/RData file parsing and class inference.</span>
+<span></span><span class="sd">"""Utility functions for RDS/RData file parsing and class inference.</span>
 
 <span class="sd">This module provides helper functions for parsing RDS and RData files and inferring the appropriate R class</span>
 <span class="sd">information from parsed objects.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
 
@@ -246,15 +247,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.PyRdaReader</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyRdaParser</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.PyRdsReader</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyRdsParser</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 
 
 <div class="viewcode-block" id="parse_rds">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.rdsutils.parse_rds">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_rds</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse an RDS file into a dictionary representation.</span>
+<span class="w">    </span><span class="sd">"""Parse an RDS file into a dictionary representation.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path:</span>
@@ -263,7 +264,7 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A dictionary containing the parsed contents of the RDS file.</span>
 <span class="sd">        The structure depends on the type of R object stored in the file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">parsed_obj</span> <span class="o">=</span> <span class="n">PyRdsParser</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
     <span class="n">realized</span> <span class="o">=</span> <span class="n">parsed_obj</span><span class="o">.</span><span class="n">parse</span><span class="p">()</span>
 
@@ -274,7 +275,7 @@
 <div class="viewcode-block" id="parse_rda">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.rdsutils.parse_rda">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_rda</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">objects</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse an RData file into a dictionary of named objects.</span>
+<span class="w">    </span><span class="sd">"""Parse an RData file into a dictionary of named objects.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path:</span>
@@ -287,7 +288,7 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A dictionary mapping object names to their parsed representations.</span>
 <span class="sd">        Each value has the same structure as the output of :py:func:`~.parse_rds`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">parser</span> <span class="o">=</span> <span class="n">PyRdaParser</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">objects</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -303,7 +304,7 @@
 <div class="viewcode-block" id="write_rds">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.rdsutils.write_rds">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">write_rds</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write a Python object to RDS file.</span>
+<span class="w">    </span><span class="sd">"""Write a Python object to RDS file.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        obj:</span>
@@ -311,7 +312,7 @@
 
 <span class="sd">        path:</span>
 <span class="sd">            Output file path.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.generics</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_rds</span>
 
     <span class="n">save_rds</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></div>
@@ -321,7 +322,7 @@
 <div class="viewcode-block" id="write_rda">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.rdsutils.write_rda">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">write_rda</span><span class="p">(</span><span class="n">objects</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write multiple named Python objects to a gzip-compressed RData file.</span>
+<span class="w">    </span><span class="sd">"""Write multiple named Python objects to a gzip-compressed RData file.</span>
 
 <span class="sd">    Each value is converted using :py:func:`~.write_rds`.</span>
 
@@ -331,7 +332,7 @@
 
 <span class="sd">        path:</span>
 <span class="sd">            Output file path.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.generics</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_rds</span>
 
     <span class="n">converted</span> <span class="o">=</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">):</span> <span class="n">save_rds</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">objects</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
@@ -342,7 +343,7 @@
 <div class="viewcode-block" id="get_class">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.rdsutils.get_class">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_class</span><span class="p">(</span><span class="n">robj</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Infer the R class name from a parsed RDS object.</span>
+<span class="w">    </span><span class="sd">"""Infer the R class name from a parsed RDS object.</span>
 
 <span class="sd">    Notes:</span>
 <span class="sd">        - Handles both S4 and non-S4 R objects</span>
@@ -356,26 +357,26 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The inferred R class name, or None if no class can be determined.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_inferred_cls_name</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="n">robj</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;S4&quot;</span><span class="p">:</span>
-        <span class="k">if</span> <span class="s2">&quot;class_name&quot;</span> <span class="ow">in</span> <span class="n">robj</span><span class="p">:</span>
-            <span class="n">_inferred_cls_name</span> <span class="o">=</span> <span class="n">robj</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">robj</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"S4"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"class_name"</span> <span class="ow">in</span> <span class="n">robj</span><span class="p">:</span>
+            <span class="n">_inferred_cls_name</span> <span class="o">=</span> <span class="n">robj</span><span class="p">[</span><span class="s2">"class_name"</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">_inferred_cls_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
-                <span class="s2">&quot;integer&quot;</span> <span class="ow">in</span> <span class="n">_inferred_cls_name</span> <span class="ow">or</span> <span class="s2">&quot;double&quot;</span> <span class="ow">in</span> <span class="n">_inferred_cls_name</span> <span class="ow">or</span> <span class="n">_inferred_cls_name</span> <span class="o">==</span> <span class="s2">&quot;vector&quot;</span>
+                <span class="s2">"integer"</span> <span class="ow">in</span> <span class="n">_inferred_cls_name</span> <span class="ow">or</span> <span class="s2">"double"</span> <span class="ow">in</span> <span class="n">_inferred_cls_name</span> <span class="ow">or</span> <span class="n">_inferred_cls_name</span> <span class="o">==</span> <span class="s2">"vector"</span>
             <span class="p">):</span>
-                <span class="k">if</span> <span class="s2">&quot;attributes&quot;</span> <span class="ow">in</span> <span class="n">robj</span><span class="p">:</span>
-                    <span class="n">obj_attr</span> <span class="o">=</span> <span class="n">robj</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]</span>
+                <span class="k">if</span> <span class="s2">"attributes"</span> <span class="ow">in</span> <span class="n">robj</span><span class="p">:</span>
+                    <span class="n">obj_attr</span> <span class="o">=</span> <span class="n">robj</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]</span>
 
                     <span class="c1"># kind of making this assumption, if we ever see a dim, its a matrix</span>
                     <span class="k">if</span> <span class="n">obj_attr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                        <span class="k">if</span> <span class="s2">&quot;dim&quot;</span> <span class="ow">in</span> <span class="n">obj_attr</span><span class="p">:</span>
-                            <span class="n">_inferred_cls_name</span> <span class="o">=</span> <span class="s2">&quot;ndarray&quot;</span>
-                        <span class="k">elif</span> <span class="s2">&quot;class&quot;</span> <span class="ow">in</span> <span class="n">obj_attr</span><span class="p">:</span>
-                            <span class="n">_inferred_cls_name</span> <span class="o">=</span> <span class="n">obj_attr</span><span class="p">[</span><span class="s2">&quot;class&quot;</span><span class="p">][</span><span class="s2">&quot;data&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="s2">"dim"</span> <span class="ow">in</span> <span class="n">obj_attr</span><span class="p">:</span>
+                            <span class="n">_inferred_cls_name</span> <span class="o">=</span> <span class="s2">"ndarray"</span>
+                        <span class="k">elif</span> <span class="s2">"class"</span> <span class="ow">in</span> <span class="n">obj_attr</span><span class="p">:</span>
+                            <span class="n">_inferred_cls_name</span> <span class="o">=</span> <span class="n">obj_attr</span><span class="p">[</span><span class="s2">"class"</span><span class="p">][</span><span class="s2">"data"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">_inferred_cls_name</span> <span class="o">=</span> <span class="n">robj</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span>
+        <span class="n">_inferred_cls_name</span> <span class="o">=</span> <span class="n">robj</span><span class="p">[</span><span class="s2">"class_name"</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="n">_inferred_cls_name</span></div>
 
@@ -411,7 +412,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ed973197"></script>
+</div><script src="../../_static/documentation_options.js?v=49efb58e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

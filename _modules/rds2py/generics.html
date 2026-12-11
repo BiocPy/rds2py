@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>rds2py.generics - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>rds2py.generics - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="../../index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -234,7 +235,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for rds2py.generics</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Core functionality for reading RDS files in Python.</span>
+<span></span><span class="sd">"""Core functionality for reading RDS files in Python.</span>
 
 <span class="sd">This module provides the main interface for reading RDS files and converting them</span>
 <span class="sd">to appropriate Python objects. It maintains a registry of supported R object types</span>
@@ -247,9 +248,9 @@
 
 <span class="sd">    .. code-block:: python</span>
 
-<span class="sd">        data = read_rds(&quot;example.rds&quot;)</span>
+<span class="sd">        data = read_rds("example.rds")</span>
 <span class="sd">        print(type(data))</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">singledispatch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_module</span>
@@ -258,62 +259,62 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.rdsutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_class</span><span class="p">,</span> <span class="n">parse_rda</span><span class="p">,</span> <span class="n">parse_rds</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 
 <span class="n">REGISTRY</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># typed vectors</span>
-    <span class="s2">&quot;integer_vector&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_atomic.read_integer_vector&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;boolean_vector&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_atomic.read_boolean_vector&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;string_vector&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_atomic.read_string_vector&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;double_vector&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_atomic.read_double_vector&quot;</span><span class="p">,</span>
+    <span class="s2">"integer_vector"</span><span class="p">:</span> <span class="s2">"rds2py.read_atomic.read_integer_vector"</span><span class="p">,</span>
+    <span class="s2">"boolean_vector"</span><span class="p">:</span> <span class="s2">"rds2py.read_atomic.read_boolean_vector"</span><span class="p">,</span>
+    <span class="s2">"string_vector"</span><span class="p">:</span> <span class="s2">"rds2py.read_atomic.read_string_vector"</span><span class="p">,</span>
+    <span class="s2">"double_vector"</span><span class="p">:</span> <span class="s2">"rds2py.read_atomic.read_double_vector"</span><span class="p">,</span>
     <span class="c1"># dictionary</span>
-    <span class="s2">&quot;vector&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_dict.read_dict&quot;</span><span class="p">,</span>
+    <span class="s2">"vector"</span><span class="p">:</span> <span class="s2">"rds2py.read_dict.read_dict"</span><span class="p">,</span>
     <span class="c1"># factors</span>
-    <span class="s2">&quot;factor&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_factor.read_factor&quot;</span><span class="p">,</span>
+    <span class="s2">"factor"</span><span class="p">:</span> <span class="s2">"rds2py.read_factor.read_factor"</span><span class="p">,</span>
     <span class="c1"># Rle</span>
-    <span class="s2">&quot;Rle&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_rle.read_rle&quot;</span><span class="p">,</span>
+    <span class="s2">"Rle"</span><span class="p">:</span> <span class="s2">"rds2py.read_rle.read_rle"</span><span class="p">,</span>
     <span class="c1"># matrices</span>
-    <span class="s2">&quot;dgCMatrix&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_matrix.read_dgcmatrix&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dgRMatrix&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_matrix.read_dgrmatrix&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dgTMatrix&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_matrix.read_dgtmatrix&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ndarray&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_matrix.read_ndarray&quot;</span><span class="p">,</span>
+    <span class="s2">"dgCMatrix"</span><span class="p">:</span> <span class="s2">"rds2py.read_matrix.read_dgcmatrix"</span><span class="p">,</span>
+    <span class="s2">"dgRMatrix"</span><span class="p">:</span> <span class="s2">"rds2py.read_matrix.read_dgrmatrix"</span><span class="p">,</span>
+    <span class="s2">"dgTMatrix"</span><span class="p">:</span> <span class="s2">"rds2py.read_matrix.read_dgtmatrix"</span><span class="p">,</span>
+    <span class="s2">"ndarray"</span><span class="p">:</span> <span class="s2">"rds2py.read_matrix.read_ndarray"</span><span class="p">,</span>
     <span class="c1"># data frames</span>
-    <span class="s2">&quot;data.frame&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_frame.read_data_frame&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;DFrame&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_frame.read_dframe&quot;</span><span class="p">,</span>
+    <span class="s2">"data.frame"</span><span class="p">:</span> <span class="s2">"rds2py.read_frame.read_data_frame"</span><span class="p">,</span>
+    <span class="s2">"DFrame"</span><span class="p">:</span> <span class="s2">"rds2py.read_frame.read_dframe"</span><span class="p">,</span>
     <span class="c1"># genomic ranges</span>
-    <span class="s2">&quot;IRanges&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_granges.read_iranges&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;GRanges&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_granges.read_genomic_ranges&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;GenomicRanges&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_granges.read_genomic_ranges&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CompressedGRangesList&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_granges.read_granges_list&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;GRangesList&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_granges.read_granges_list&quot;</span><span class="p">,</span>
+    <span class="s2">"IRanges"</span><span class="p">:</span> <span class="s2">"rds2py.read_granges.read_iranges"</span><span class="p">,</span>
+    <span class="s2">"GRanges"</span><span class="p">:</span> <span class="s2">"rds2py.read_granges.read_genomic_ranges"</span><span class="p">,</span>
+    <span class="s2">"GenomicRanges"</span><span class="p">:</span> <span class="s2">"rds2py.read_granges.read_genomic_ranges"</span><span class="p">,</span>
+    <span class="s2">"CompressedGRangesList"</span><span class="p">:</span> <span class="s2">"rds2py.read_granges.read_granges_list"</span><span class="p">,</span>
+    <span class="s2">"GRangesList"</span><span class="p">:</span> <span class="s2">"rds2py.read_granges.read_granges_list"</span><span class="p">,</span>
     <span class="c1"># summarized experiment</span>
-    <span class="s2">&quot;SummarizedExperiment&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_se.read_summarized_experiment&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;RangedSummarizedExperiment&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_se.read_ranged_summarized_experiment&quot;</span><span class="p">,</span>
+    <span class="s2">"SummarizedExperiment"</span><span class="p">:</span> <span class="s2">"rds2py.read_se.read_summarized_experiment"</span><span class="p">,</span>
+    <span class="s2">"RangedSummarizedExperiment"</span><span class="p">:</span> <span class="s2">"rds2py.read_se.read_ranged_summarized_experiment"</span><span class="p">,</span>
     <span class="c1"># single-cell experiment</span>
-    <span class="s2">&quot;SingleCellExperiment&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_sce.read_single_cell_experiment&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;SummarizedExperimentByColumn&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_sce.read_alts_summarized_experiment_by_column&quot;</span><span class="p">,</span>
+    <span class="s2">"SingleCellExperiment"</span><span class="p">:</span> <span class="s2">"rds2py.read_sce.read_single_cell_experiment"</span><span class="p">,</span>
+    <span class="s2">"SummarizedExperimentByColumn"</span><span class="p">:</span> <span class="s2">"rds2py.read_sce.read_alts_summarized_experiment_by_column"</span><span class="p">,</span>
     <span class="c1"># multi assay experiment</span>
-    <span class="s2">&quot;MultiAssayExperiment&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_mae.read_multi_assay_experiment&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ExperimentList&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_dict.read_dict&quot;</span><span class="p">,</span>
+    <span class="s2">"MultiAssayExperiment"</span><span class="p">:</span> <span class="s2">"rds2py.read_mae.read_multi_assay_experiment"</span><span class="p">,</span>
+    <span class="s2">"ExperimentList"</span><span class="p">:</span> <span class="s2">"rds2py.read_dict.read_dict"</span><span class="p">,</span>
     <span class="c1"># delayed matrices</span>
-    <span class="s2">&quot;H5SparseMatrix&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_delayed_matrix.read_hdf5_sparse&quot;</span><span class="p">,</span>
+    <span class="s2">"H5SparseMatrix"</span><span class="p">:</span> <span class="s2">"rds2py.read_delayed_matrix.read_hdf5_sparse"</span><span class="p">,</span>
     <span class="c1"># compressed lists</span>
-    <span class="s2">&quot;CompressedIntegerList&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_compressed_list.read_compressed_integer_list&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;PartitioningByEnd&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_compressed_list.read_partitioning_by_end&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CompressedCharacterList&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_compressed_list.read_compressed_string_list&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CompressedLogicalList&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_compressed_list.read_compressed_boolean_list&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CompressedNumericList&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_compressed_list.read_compressed_float_list&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CompressedSplitDataFrameList&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_compressed_list.read_compressed_frame_list&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CompressedSplitDFrameList&quot;</span><span class="p">:</span> <span class="s2">&quot;rds2py.read_compressed_list.read_compressed_frame_list&quot;</span><span class="p">,</span>
+    <span class="s2">"CompressedIntegerList"</span><span class="p">:</span> <span class="s2">"rds2py.read_compressed_list.read_compressed_integer_list"</span><span class="p">,</span>
+    <span class="s2">"PartitioningByEnd"</span><span class="p">:</span> <span class="s2">"rds2py.read_compressed_list.read_partitioning_by_end"</span><span class="p">,</span>
+    <span class="s2">"CompressedCharacterList"</span><span class="p">:</span> <span class="s2">"rds2py.read_compressed_list.read_compressed_string_list"</span><span class="p">,</span>
+    <span class="s2">"CompressedLogicalList"</span><span class="p">:</span> <span class="s2">"rds2py.read_compressed_list.read_compressed_boolean_list"</span><span class="p">,</span>
+    <span class="s2">"CompressedNumericList"</span><span class="p">:</span> <span class="s2">"rds2py.read_compressed_list.read_compressed_float_list"</span><span class="p">,</span>
+    <span class="s2">"CompressedSplitDataFrameList"</span><span class="p">:</span> <span class="s2">"rds2py.read_compressed_list.read_compressed_frame_list"</span><span class="p">,</span>
+    <span class="s2">"CompressedSplitDFrameList"</span><span class="p">:</span> <span class="s2">"rds2py.read_compressed_list.read_compressed_frame_list"</span><span class="p">,</span>
 <span class="p">}</span>
 
 
 <div class="viewcode-block" id="read_rds">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.generics.read_rds">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_rds</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read an RDS file and convert it to an appropriate Python object.</span>
+<span class="w">    </span><span class="sd">"""Read an RDS file and convert it to an appropriate Python object.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path:</span>
@@ -325,7 +326,7 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A Python object representing the data in the RDS file. The exact type</span>
 <span class="sd">        depends on the contents of the RDS file and the available parsers.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_robj</span> <span class="o">=</span> <span class="n">parse_rds</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">_robj</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
@@ -334,7 +335,7 @@
 <div class="viewcode-block" id="read_rda">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.generics.read_rda">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_rda</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">objects</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read an RData file and convert each object to an appropriate Python type.</span>
+<span class="w">    </span><span class="sd">"""Read an RData file and convert each object to an appropriate Python type.</span>
 
 <span class="sd">    This function parses all (or selected) objects and dispatches each one</span>
 <span class="sd">    through the same type registry used by :py:func:`~.read_rds`.</span>
@@ -353,7 +354,7 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A dictionary mapping object names to their converted Python</span>
 <span class="sd">        representations.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_rda</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">objects</span><span class="o">=</span><span class="n">objects</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">robj</span> <span class="ow">in</span> <span class="n">parsed</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -363,7 +364,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Internal function to dispatch R objects to appropriate parser functions.</span>
+<span class="w">    </span><span class="sd">"""Internal function to dispatch R objects to appropriate parser functions.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -375,7 +376,7 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        Parsed Python object corresponding to the R data structure.</span>
 <span class="sd">        Returns the original dictionary if no appropriate parser is found.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_class_name</span> <span class="o">=</span> <span class="n">get_class</span><span class="p">(</span><span class="n">robject</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">_class_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -387,7 +388,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">command</span> <span class="o">=</span> <span class="n">REGISTRY</span><span class="p">[</span><span class="n">_class_name</span><span class="p">]</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-                <span class="n">last_period</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
+                <span class="n">last_period</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
                 <span class="n">mod</span> <span class="o">=</span> <span class="n">import_module</span><span class="p">(</span><span class="n">command</span><span class="p">[:</span><span class="n">last_period</span><span class="p">])</span>
                 <span class="n">command</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">mod</span><span class="p">,</span> <span class="n">command</span><span class="p">[</span><span class="n">last_period</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:])</span>
                 <span class="n">REGISTRY</span><span class="p">[</span><span class="n">_class_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">command</span>
@@ -395,12 +396,12 @@
             <span class="k">return</span> <span class="n">command</span><span class="p">(</span><span class="n">robject</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">warn</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Failed to coerce RDS object to class: &#39;</span><span class="si">{</span><span class="n">_class_name</span><span class="si">}</span><span class="s2">&#39;, returning the dictionary, </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"Failed to coerce RDS object to class: '</span><span class="si">{</span><span class="n">_class_name</span><span class="si">}</span><span class="s2">', returning the dictionary, </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
                 <span class="ne">RuntimeWarning</span><span class="p">,</span>
             <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">warn</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;RDS file contains an unknown class: &#39;</span><span class="si">{</span><span class="n">_class_name</span><span class="si">}</span><span class="s2">&#39;, returning the dictionary&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"RDS file contains an unknown class: '</span><span class="si">{</span><span class="n">_class_name</span><span class="si">}</span><span class="s2">', returning the dictionary"</span><span class="p">,</span>
             <span class="ne">RuntimeWarning</span><span class="p">,</span>
         <span class="p">)</span>
 
@@ -410,12 +411,12 @@
 <div class="viewcode-block" id="register_parser">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.generics.register_parser">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">register_parser</span><span class="p">(</span><span class="n">class_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Decorator to register a custom R-to-Python class parser.</span>
+<span class="w">    </span><span class="sd">"""Decorator to register a custom R-to-Python class parser.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        class_name:</span>
 <span class="sd">            The R class name to register.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
         <span class="n">REGISTRY</span><span class="p">[</span><span class="n">class_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">func</span>
@@ -430,7 +431,7 @@
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.generics.save_rds">[docs]</a>
 <span class="nd">@singledispatch</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">save_rds</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Save a Python object as RDS file.</span>
+<span class="w">    </span><span class="sd">"""Save a Python object as RDS file.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        x:</span>
@@ -438,8 +439,8 @@
 
 <span class="sd">        path:</span>
 <span class="sd">            Path to save the object. If ``None``, returns the converted representation.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No `save_rds` method implemented for &#39;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; objects.&quot;</span><span class="p">)</span></div>
+<span class="sd">    """</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No `save_rds` method implemented for '</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' objects."</span><span class="p">)</span></div>
 
 
 
@@ -490,7 +491,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ed973197"></script>
+</div><script src="../../_static/documentation_options.js?v=49efb58e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

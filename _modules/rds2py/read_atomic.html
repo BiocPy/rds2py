@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>rds2py.read_atomic - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>rds2py.read_atomic - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="../../index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -234,23 +235,23 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for rds2py.read_atomic</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Functions for parsing atomic R vector types into Python objects.</span>
+<span></span><span class="sd">"""Functions for parsing atomic R vector types into Python objects.</span>
 
-<span class="sd">This module provides parser functions for converting R&#39;s atomic vector types (boolean, integer, string, and double) into</span>
-<span class="sd">appropriate Python objects using the biocutils package&#39;s specialized list classes.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">This module provides parser functions for converting R's atomic vector types (boolean, integer, string, and double) into</span>
+<span class="sd">appropriate Python objects using the biocutils package's specialized list classes.</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">biocutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">BooleanList</span><span class="p">,</span> <span class="n">FloatList</span><span class="p">,</span> <span class="n">IntegerList</span><span class="p">,</span> <span class="n">StringList</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.generics</span><span class="w"> </span><span class="kn">import</span> <span class="n">_dispatcher</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_extract_names</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract names attribute from an R object if present.</span>
+<span class="w">    </span><span class="sd">"""Extract names attribute from an R object if present.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -260,13 +261,13 @@
 <span class="sd">            Additional arguments.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        List of names if present in the object&#39;s attributes,</span>
+<span class="sd">        List of names if present in the object's attributes,</span>
 <span class="sd">        None otherwise.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_names</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;attributes&quot;</span> <span class="ow">in</span> <span class="n">robject</span> <span class="ow">and</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="s2">&quot;names&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-            <span class="n">_names</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;names&quot;</span><span class="p">])</span>
+    <span class="k">if</span> <span class="s2">"attributes"</span> <span class="ow">in</span> <span class="n">robject</span> <span class="ow">and</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"names"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]:</span>
+            <span class="n">_names</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"names"</span><span class="p">])</span>
 
     <span class="k">return</span> <span class="n">_names</span>
 
@@ -274,7 +275,7 @@
 <div class="viewcode-block" id="read_boolean_vector">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.read_atomic.read_boolean_vector">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_boolean_vector</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BooleanList</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an R boolean vector to a Python :py:class:`~biocutils.BooleanList`.</span>
+<span class="w">    </span><span class="sd">"""Convert an R boolean vector to a Python :py:class:`~biocutils.BooleanList`.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -286,10 +287,10 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A `BooleanList` object containing the vector data</span>
 <span class="sd">        and any associated names.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_names</span> <span class="o">=</span> <span class="n">_extract_names</span><span class="p">(</span><span class="n">robject</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="n">obj</span> <span class="o">=</span> <span class="n">BooleanList</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">],</span> <span class="n">names</span><span class="o">=</span><span class="n">_names</span><span class="p">)</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">BooleanList</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"data"</span><span class="p">],</span> <span class="n">names</span><span class="o">=</span><span class="n">_names</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">obj</span></div>
 
 
@@ -297,7 +298,7 @@
 <div class="viewcode-block" id="read_integer_vector">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.read_atomic.read_integer_vector">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_integer_vector</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntegerList</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an R integer vector to a Python :py:class:`~biocutils.IntegerList`.</span>
+<span class="w">    </span><span class="sd">"""Convert an R integer vector to a Python :py:class:`~biocutils.IntegerList`.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -309,10 +310,10 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A `IntegerList` object containing the vector data</span>
 <span class="sd">        and any associated names.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_names</span> <span class="o">=</span> <span class="n">_extract_names</span><span class="p">(</span><span class="n">robject</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="n">obj</span> <span class="o">=</span> <span class="n">IntegerList</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">],</span> <span class="n">names</span><span class="o">=</span><span class="n">_names</span><span class="p">)</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">IntegerList</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"data"</span><span class="p">],</span> <span class="n">names</span><span class="o">=</span><span class="n">_names</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">obj</span></div>
 
 
@@ -320,7 +321,7 @@
 <div class="viewcode-block" id="read_string_vector">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.read_atomic.read_string_vector">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_string_vector</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StringList</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an R string vector to a Python :py:class:`~biocutils.StringList`.</span>
+<span class="w">    </span><span class="sd">"""Convert an R string vector to a Python :py:class:`~biocutils.StringList`.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -332,10 +333,10 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A `StringList` object containing the vector data</span>
 <span class="sd">        and any associated names.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_names</span> <span class="o">=</span> <span class="n">_extract_names</span><span class="p">(</span><span class="n">robject</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="n">obj</span> <span class="o">=</span> <span class="n">StringList</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">],</span> <span class="n">names</span><span class="o">=</span><span class="n">_names</span><span class="p">)</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">StringList</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"data"</span><span class="p">],</span> <span class="n">names</span><span class="o">=</span><span class="n">_names</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">obj</span></div>
 
 
@@ -343,7 +344,7 @@
 <div class="viewcode-block" id="read_double_vector">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.read_atomic.read_double_vector">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_double_vector</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatList</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an R double vector to a Python :py:class:`~biocutils.FloatList`.</span>
+<span class="w">    </span><span class="sd">"""Convert an R double vector to a Python :py:class:`~biocutils.FloatList`.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -355,10 +356,10 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A `FloatList` object containing the vector data</span>
 <span class="sd">        and any associated names.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_names</span> <span class="o">=</span> <span class="n">_extract_names</span><span class="p">(</span><span class="n">robject</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="n">obj</span> <span class="o">=</span> <span class="n">FloatList</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">],</span> <span class="n">names</span><span class="o">=</span><span class="n">_names</span><span class="p">)</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">FloatList</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"data"</span><span class="p">],</span> <span class="n">names</span><span class="o">=</span><span class="n">_names</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">obj</span></div>
 
 </pre></div>
@@ -393,7 +394,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ed973197"></script>
+</div><script src="../../_static/documentation_options.js?v=49efb58e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>rds2py.PyRdsReader - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>rds2py.PyRdsReader - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="../../index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -234,11 +235,11 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for rds2py.PyRdsReader</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Low-level interface for reading RDS file format.</span>
+<span></span><span class="sd">"""Low-level interface for reading RDS file format.</span>
 
 <span class="sd">This module provides the core functionality for parsing RDS files at a binary level and converting them into a</span>
 <span class="sd">dictionary representation that can be further processed by higher-level functions.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">warn</span>
@@ -251,7 +252,7 @@
 <div class="viewcode-block" id="PyRdsParserError">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdsReader.PyRdsParserError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PyRdsParserError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised for errors during RDS parsing.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Exception raised for errors during RDS parsing."""</span>
 
     <span class="k">pass</span></div>
 
@@ -260,7 +261,7 @@
 <div class="viewcode-block" id="PyRdsParser">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdsReader.PyRdsParser">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PyRdsParser</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parser for reading RDS files.</span>
+<span class="w">    </span><span class="sd">"""Parser for reading RDS files.</span>
 
 <span class="sd">    This class provides low-level access to RDS file contents, handling the binary</span>
 <span class="sd">    format and converting it into Python data structures. It supports various R</span>
@@ -276,97 +277,97 @@
 
 <span class="sd">        root_object:</span>
 <span class="sd">            Root object of the parsed RDS file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">R_MIN</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2147483648</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the class.</span>
+<span class="w">        </span><span class="sd">"""Initialize the class.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            file_path:</span>
 <span class="sd">                Path to the RDS file to be read.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">rds_object</span> <span class="o">=</span> <span class="n">RdsObject</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
             <span class="n">robject</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rds_object</span><span class="o">.</span><span class="n">get_robject</span><span class="p">()</span>
 
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">robject</span><span class="p">,</span> <span class="n">RdsReader</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Expected &#39;RdsReader&#39; object, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">robject</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected 'RdsReader' object, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">robject</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">root_object</span> <span class="o">=</span> <span class="n">robject</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error initializing &#39;PyRdsParser&#39;: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error initializing 'PyRdsParser': </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="PyRdsParser.parse">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdsReader.PyRdsParser.parse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse the entire RDS file into a dictionary structure.</span>
+<span class="w">        </span><span class="sd">"""Parse the entire RDS file into a dictionary structure.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A dictionary containing the parsed data with keys:</span>
-<span class="sd">            - &#39;type&#39;: The R object type</span>
-<span class="sd">            - &#39;data&#39;: The actual data (if applicable)</span>
-<span class="sd">            - &#39;attributes&#39;: R object attributes (if any)</span>
-<span class="sd">            - &#39;class_name&#39;: The R class name</span>
+<span class="sd">            - 'type': The R object type</span>
+<span class="sd">            - 'data': The actual data (if applicable)</span>
+<span class="sd">            - 'attributes': R object attributes (if any)</span>
+<span class="sd">            - 'class_name': The R class name</span>
 <span class="sd">            - Additional keys depending on the object type</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            PyRdsParserError: If there&#39;s an error during parsing.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            PyRdsParserError: If there's an error during parsing.</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_object</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root_object</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing RDS object: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing RDS object: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_process_object</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">RdsReader</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">rtype</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_rtype</span><span class="p">()</span>
-            <span class="n">result</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">rtype</span><span class="p">}</span>
+            <span class="n">result</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="n">rtype</span><span class="p">}</span>
 
-            <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">&quot;S4&quot;</span><span class="p">:</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;package_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_package_name</span><span class="p">()</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_class_name</span><span class="p">()</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_attributes</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">rtype</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;integer&quot;</span><span class="p">,</span> <span class="s2">&quot;boolean&quot;</span><span class="p">,</span> <span class="s2">&quot;double&quot;</span><span class="p">]:</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle_r_special_cases</span><span class="p">(</span>
+            <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">"S4"</span><span class="p">:</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"package_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_package_name</span><span class="p">()</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"class_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_class_name</span><span class="p">()</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_attributes</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">rtype</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"integer"</span><span class="p">,</span> <span class="s2">"boolean"</span><span class="p">,</span> <span class="s2">"double"</span><span class="p">]:</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle_r_special_cases</span><span class="p">(</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">_get_numeric_data</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">rtype</span><span class="p">),</span> <span class="n">rtype</span><span class="p">,</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_rsize</span><span class="p">()</span>
                 <span class="p">)</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_attributes</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">rtype</span><span class="si">}</span><span class="s2">_vector&quot;</span>
-            <span class="k">elif</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">&quot;string&quot;</span><span class="p">:</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_string_arr</span><span class="p">()</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;string_vector&quot;</span>
-            <span class="k">elif</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">&quot;vector&quot;</span><span class="p">:</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_vector</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_attributes</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;vector&quot;</span>
-            <span class="k">elif</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">&quot;symbol&quot;</span><span class="p">:</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_attributes</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"class_name"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rtype</span><span class="si">}</span><span class="s2">_vector"</span>
+            <span class="k">elif</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">"string"</span><span class="p">:</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_string_arr</span><span class="p">()</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"class_name"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"string_vector"</span>
+            <span class="k">elif</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">"vector"</span><span class="p">:</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_vector</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_attributes</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"class_name"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"vector"</span>
+            <span class="k">elif</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">"symbol"</span><span class="p">:</span>
                 <span class="n">symbol_name</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_symbol_name</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">symbol_name</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="se">\001</span><span class="s2">NULL</span><span class="se">\001</span><span class="s2">&quot;</span><span class="p">:</span>
-                    <span class="n">result</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;null&quot;</span><span class="p">}</span>
+                <span class="k">if</span> <span class="n">symbol_name</span> <span class="o">==</span> <span class="s2">"</span><span class="se">\001</span><span class="s2">NULL</span><span class="se">\001</span><span class="s2">"</span><span class="p">:</span>
+                    <span class="n">result</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"null"</span><span class="p">}</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">result</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">symbol_name</span>
-                    <span class="n">result</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;symbol&quot;</span>
-            <span class="k">elif</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">&quot;null&quot;</span><span class="p">:</span>
+                    <span class="n">result</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">symbol_name</span>
+                    <span class="n">result</span><span class="p">[</span><span class="s2">"class_name"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"symbol"</span>
+            <span class="k">elif</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">"null"</span><span class="p">:</span>
                 <span class="k">pass</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="c1"># raise ValueError</span>
-                <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported R object type: </span><span class="si">{</span><span class="n">rtype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">)</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported R object type: </span><span class="si">{</span><span class="n">rtype</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">)</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"class_name"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
             <span class="k">return</span> <span class="n">result</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error processing object: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error processing object: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_handle_r_special_cases</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">rtype</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">range</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Handle special R data representations.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Handle special R data representations."""</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="c1"># Special handling for R integer containing NA</span>
-            <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">&quot;integer&quot;</span> <span class="ow">and</span> <span class="n">size</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">"integer"</span> <span class="ow">and</span> <span class="n">size</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
                 <span class="n">mask</span> <span class="o">=</span> <span class="n">data</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_MIN</span>
                 <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
                     <span class="n">float_data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
@@ -374,19 +375,19 @@
                     <span class="k">return</span> <span class="n">float_data</span>
 
             <span class="c1"># Special handling for R integer sequences</span>
-            <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">&quot;integer&quot;</span> <span class="ow">and</span> <span class="n">size</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_MIN</span> <span class="ow">and</span> <span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">"integer"</span> <span class="ow">and</span> <span class="n">size</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_MIN</span> <span class="ow">and</span> <span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_MIN</span><span class="p">:</span>
                     <span class="k">return</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
                 <span class="k">return</span> <span class="nb">range</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 
             <span class="k">return</span> <span class="n">data</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error handling R special cases: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error handling R special cases: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_numeric_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">RdsReader</span><span class="p">,</span> <span class="n">rtype</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_numeric_data</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">&quot;boolean&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">"boolean"</span><span class="p">:</span>
                 <span class="n">mask</span> <span class="o">=</span> <span class="n">data</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_MIN</span>
                 <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
                     <span class="n">res</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
@@ -399,7 +400,7 @@
 
             <span class="k">return</span> <span class="n">data</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error getting numeric data: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error getting numeric data: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_process_vector</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">RdsReader</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_process_object</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">load_vec_element</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">get_rsize</span><span class="p">())]</span>
@@ -413,7 +414,7 @@
 
             <span class="k">return</span> <span class="n">attributes</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error processing attributes: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error processing attributes: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="PyRdsParser.get_dimensions">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.PyRdsReader.PyRdsParser.get_dimensions">[docs]</a>
@@ -421,7 +422,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_object</span><span class="o">.</span><span class="n">get_dimensions</span><span class="p">()</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error getting dimensions: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="n">PyRdsParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error getting dimensions: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
@@ -456,7 +457,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ed973197"></script>
+</div><script src="../../_static/documentation_options.js?v=49efb58e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

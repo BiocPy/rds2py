@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>rds2py.read_granges - rds2py 0.10.6 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>rds2py.read_granges - rds2py 0.10.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">rds2py 0.10.6 documentation</div></a>
+      <a href="../../index.html"><div class="brand">rds2py 0.10.7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">rds2py 0.10.6 documentation</span>
+  <span class="sidebar-brand-text">rds2py 0.10.7 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -234,24 +235,24 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for rds2py.read_granges</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Functions for parsing Bioconductor GenomicRanges objects.</span>
+<span></span><span class="sd">"""Functions for parsing Bioconductor GenomicRanges objects.</span>
 
-<span class="sd">This module provides parsers for converting Bioconductor&#39;s GenomicRanges and GenomicRangesList objects into their Python</span>
+<span class="sd">This module provides parsers for converting Bioconductor's GenomicRanges and GenomicRangesList objects into their Python</span>
 <span class="sd">equivalents, preserving all genomic coordinates and associated metadata.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.generics</span><span class="w"> </span><span class="kn">import</span> <span class="n">_dispatcher</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.rdsutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_class</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 
 
 <div class="viewcode-block" id="read_genomic_ranges">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.read_granges.read_genomic_ranges">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_genomic_ranges</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an R `GenomicRanges` object to a Python :py:class:`~genomicranges.GenomicRanges` object.</span>
+<span class="w">    </span><span class="sd">"""Convert an R `GenomicRanges` object to a Python :py:class:`~genomicranges.GenomicRanges` object.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -263,45 +264,48 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A Python `GenomicRanges` object containing genomic intervals</span>
 <span class="sd">        with associated annotations.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">genomicranges</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenomicRanges</span><span class="p">,</span> <span class="n">SeqInfo</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">iranges</span><span class="w"> </span><span class="kn">import</span> <span class="n">IRanges</span>
 
     <span class="n">_cls</span> <span class="o">=</span> <span class="n">get_class</span><span class="p">(</span><span class="n">robject</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;GenomicRanges&quot;</span><span class="p">,</span> <span class="s2">&quot;GRanges&quot;</span><span class="p">]:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;obj is not &#39;GenomicRanges&#39;, but is `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"GenomicRanges"</span><span class="p">,</span> <span class="s2">"GRanges"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"obj is not 'GenomicRanges', but is `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`."</span><span class="p">)</span>
 
-    <span class="n">_range_start</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;ranges&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;start&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">_range_width</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;ranges&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;width&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_range_start</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"ranges"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"start"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_range_width</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"ranges"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"width"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="n">_range_names</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;NAMES&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;ranges&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-        <span class="n">_tmp_names</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;ranges&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;NAMES&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"NAMES"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"ranges"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">]:</span>
+        <span class="n">_tmp_names</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"ranges"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"NAMES"</span><span class="p">]</span>
         <span class="n">_range_names</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">_tmp_names</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_range_names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">_range_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_range_names</span><span class="p">)</span>
 
     <span class="n">_ranges</span> <span class="o">=</span> <span class="n">IRanges</span><span class="p">(</span><span class="n">_range_start</span><span class="p">,</span> <span class="n">_range_width</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">_range_names</span><span class="p">)</span>
 
-    <span class="n">_strands</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;strand&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">_seqnames</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;seqnames&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">_seqinfo_seqnames</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;seqinfo&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;seqnames&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">_seqinfo_seqlengths</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;seqinfo&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;seqlengths&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">_seqinfo_is_circular</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;seqinfo&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;is_circular&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">_seqinfo_genome</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;seqinfo&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;genome&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_strands</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"strand"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_seqnames</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"seqnames"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_seqinfo_seqnames</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"seqinfo"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"seqnames"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_seqinfo_seqlengths</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"seqinfo"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"seqlengths"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_seqinfo_is_circular</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"seqinfo"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"is_circular"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_seqinfo_genome</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"seqinfo"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"genome"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="n">_seqinfo</span> <span class="o">=</span> <span class="n">SeqInfo</span><span class="p">(</span>
         <span class="n">seqnames</span><span class="o">=</span><span class="n">_seqinfo_seqnames</span><span class="p">,</span>
         <span class="n">seqlengths</span><span class="o">=</span><span class="n">_seqinfo_seqlengths</span><span class="p">,</span>
         <span class="n">is_circular</span><span class="o">=</span><span class="n">_seqinfo_is_circular</span><span class="p">,</span>
         <span class="n">genome</span><span class="o">=</span><span class="n">_seqinfo_genome</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">_mcols</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;elementMetadata&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_mcols</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"elementMetadata"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="n">_gr_names</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;NAMES&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-        <span class="n">_tmp_names</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;NAMES&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"NAMES"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]:</span>
+        <span class="n">_tmp_names</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"NAMES"</span><span class="p">]</span>
         <span class="n">_gr_names</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">_tmp_names</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">_tmp_names</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">_gr_names</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">_range_names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_gr_names</span> <span class="o">=</span> <span class="n">_range_names</span>
 
     <span class="k">return</span> <span class="n">GenomicRanges</span><span class="p">(</span>
         <span class="n">seqnames</span><span class="o">=</span><span class="n">_seqnames</span><span class="p">,</span>
@@ -317,7 +321,7 @@
 <div class="viewcode-block" id="read_granges_list">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.read_granges.read_granges_list">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_granges_list</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an R `CompressedGenomicRangesList` object to a Python :py:class:`~genomicranges.grangeslist.CompressedGenomicRangesList`.</span>
+<span class="w">    </span><span class="sd">"""Convert an R `CompressedGenomicRangesList` object to a Python :py:class:`~genomicranges.grangeslist.CompressedGenomicRangesList`.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -329,34 +333,34 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        A Python `CompressedGenomicRangesList` object containing containing multiple</span>
 <span class="sd">        `GenomicRanges` objects.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">compressed_lists</span><span class="w"> </span><span class="kn">import</span> <span class="n">Partitioning</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">genomicranges</span><span class="w"> </span><span class="kn">import</span> <span class="n">CompressedGenomicRangesList</span>
 
     <span class="n">_cls</span> <span class="o">=</span> <span class="n">get_class</span><span class="p">(</span><span class="n">robject</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;CompressedGRangesList&quot;</span><span class="p">,</span> <span class="s2">&quot;GRangesList&quot;</span><span class="p">]:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;`robject` is not genomic ranges list, but is `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"CompressedGRangesList"</span><span class="p">,</span> <span class="s2">"GRangesList"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"`robject` is not genomic ranges list, but is `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`."</span><span class="p">)</span>
 
-    <span class="n">_gre</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;unlistData&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_gre</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"unlistData"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="n">_groups</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;NAMES&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;partitioning&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-        <span class="n">_tmp_names</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;partitioning&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;NAMES&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"NAMES"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"partitioning"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">]:</span>
+        <span class="n">_tmp_names</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"partitioning"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"NAMES"</span><span class="p">]</span>
         <span class="n">_groups</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">_tmp_names</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">_tmp_names</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="n">_partitionends</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;partitioning&quot;</span><span class="p">][</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;end&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_partitionends</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"partitioning"</span><span class="p">][</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"end"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="n">_part_obj</span> <span class="o">=</span> <span class="n">Partitioning</span><span class="p">(</span><span class="n">ends</span><span class="o">=</span><span class="n">_partitionends</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">_groups</span><span class="p">)</span>
 
     <span class="n">element_metadata</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;elementMetadata&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-        <span class="n">element_metadata</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;elementMetadata&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"elementMetadata"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]:</span>
+        <span class="n">element_metadata</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"elementMetadata"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="n">metadata</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;metadata&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-        <span class="n">metadata</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;metadata&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"metadata"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]:</span>
+        <span class="n">metadata</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"metadata"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">CompressedGenomicRangesList</span><span class="p">(</span>
         <span class="n">unlist_data</span><span class="o">=</span><span class="n">_gre</span><span class="p">,</span> <span class="n">partitioning</span><span class="o">=</span><span class="n">_part_obj</span><span class="p">,</span> <span class="n">element_metadata</span><span class="o">=</span><span class="n">element_metadata</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span>
@@ -367,7 +371,7 @@
 <div class="viewcode-block" id="read_iranges">
 <a class="viewcode-back" href="../../api/rds2py.html#rds2py.read_granges.read_iranges">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_iranges</span><span class="p">(</span><span class="n">robject</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an R `IRanges` object to a Python `IRanges` object.</span>
+<span class="w">    </span><span class="sd">"""Convert an R `IRanges` object to a Python `IRanges` object.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        robject:</span>
@@ -378,31 +382,31 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A Python IRanges object.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">iranges</span><span class="w"> </span><span class="kn">import</span> <span class="n">IRanges</span>
 
     <span class="n">_cls</span> <span class="o">=</span> <span class="n">get_class</span><span class="p">(</span><span class="n">robject</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;IRanges&quot;</span><span class="p">]:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;obj is not &#39;IRanges&#39;, but is `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"IRanges"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"obj is not 'IRanges', but is `</span><span class="si">{</span><span class="n">_cls</span><span class="si">}</span><span class="s2">`."</span><span class="p">)</span>
 
-    <span class="n">_start</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;start&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">_width</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;width&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_start</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"start"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">_width</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"width"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="n">_names</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;NAMES&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-        <span class="n">_tmp_names</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;NAMES&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"NAMES"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]:</span>
+        <span class="n">_tmp_names</span> <span class="o">=</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"NAMES"</span><span class="p">]</span>
         <span class="n">_names</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">_tmp_names</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_names</span><span class="p">)</span>
 
     <span class="n">_mcols</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;elementMetadata&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-        <span class="n">_mcols</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;elementMetadata&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"elementMetadata"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]:</span>
+        <span class="n">_mcols</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"elementMetadata"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="n">_metadata</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="s2">&quot;metadata&quot;</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">]:</span>
-        <span class="n">_metadata</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">&quot;attributes&quot;</span><span class="p">][</span><span class="s2">&quot;metadata&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"metadata"</span> <span class="ow">in</span> <span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">]:</span>
+        <span class="n">_metadata</span> <span class="o">=</span> <span class="n">_dispatcher</span><span class="p">(</span><span class="n">robject</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">][</span><span class="s2">"metadata"</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">IRanges</span><span class="p">(</span>
         <span class="n">start</span><span class="o">=</span><span class="n">_start</span><span class="p">,</span>
@@ -444,7 +448,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ed973197"></script>
+</div><script src="../../_static/documentation_options.js?v=49efb58e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
