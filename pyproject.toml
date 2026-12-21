@@ -83,6 +83,18 @@ testing = [
     "compressed_lists>=0.4.6",
     "iranges",
 ]
+testing-minimal = [
+    "pytest",
+    "pytest-cov",
+    "scipy",
+    "biocframe",
+    "genomicranges>=0.8.4",
+    "summarizedexperiment>=0.6.5",
+    "singlecellexperiment>=0.6.2",
+    "multiassayexperiment>=0.6.0",
+    "compressed_lists>=0.4.6",
+    "iranges",
+]
 
 [tool.scikit-build]
 build.verbose = true
@@ -109,7 +121,7 @@ skip = [
     "*-win32",
 ]
 test-extras = [
-    "testing",
+    "testing-minimal",
 ]
 test-command = "pytest {project}/tests"
 
