@@ -11,7 +11,9 @@ Example:
 
     .. code-block:: python
 
-        data = read_rds("example.rds")
+        data = read_rds(
+            "example.rds"
+        )
         print(type(data))
 """
 

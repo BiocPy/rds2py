@@ -28,7 +28,9 @@ def read_dict(robject: dict, **kwargs) -> dict:
 
     Example:
         >>> # For a named R vector c(a=1, b=2)
-        >>> result = read_dict(robject)
+        >>> result = read_dict(
+        ...     robject
+        ... )
         >>> print(result)
         {'a': 1, 'b': 2}
     """

@@ -1,9 +1,11 @@
 import os
 import tempfile
 
-import h5py
 import numpy as np
-from hdf5array import Hdf5CompressedSparseMatrix
+import pytest
+
+h5py = pytest.importorskip("h5py")
+Hdf5CompressedSparseMatrix = pytest.importorskip("hdf5array").Hdf5CompressedSparseMatrix
 
 from rds2py import read_rds, write_rds
 from rds2py.generics import _dispatcher

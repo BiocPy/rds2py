@@ -27,7 +27,9 @@ def read_rle(robject: dict, **kwargs) -> list:
 
     Example:
         >>> # For Rle with values=[1,2] and lengths=[3,2]
-        >>> result = read_rle(robject)
+        >>> result = read_rle(
+        ...     robject
+        ... )
         >>> print(result)
         [1, 1, 1, 2, 2]
     """
