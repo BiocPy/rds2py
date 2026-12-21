@@ -123,7 +123,7 @@ skip = [
 test-extras = [
     "testing-minimal",
 ]
-test-command = "pytest {project}/tests"
+test-command = "python -c \"import os, sys, pytest; os.chdir(r'{project}'); sys.exit(pytest.main(['tests']))\""
 
 [tool.cibuildwheel.linux]
 archs = [
