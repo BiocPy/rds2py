@@ -73,7 +73,7 @@ optional = [
 testing = [
     "pytest",
     "pytest-cov",
-    "hdf5array",
+    "hdf5array; python_version < '3.15'",
     "scipy",
     "biocframe",
     "genomicranges>=0.8.4",
