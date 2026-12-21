@@ -14,8 +14,22 @@ from summarizedexperiment import RangedSummarizedExperiment, SummarizedExperimen
 
 from rds2py import read_rds, write_rds
 
-r_available = shutil.which("Rscript") is not None
-pytestmark = pytest.mark.skipif(not r_available, reason="Rscript not found on PATH")
+def _check_r_available() -> bool:
+    if shutil.which("Rscript") is None:
+        return False
+    res = subprocess.run(
+        [
+            "Rscript",
+            "-e",
+            "pkgs <- c('SummarizedExperiment', 'SingleCellExperiment', 'GenomicRanges', 'MultiAssayExperiment', 'S4Vectors', 'Matrix'); q(status = !all(pkgs %in% rownames(installed.packages())))",
+        ],
+        capture_output=True,
+    )
+    return res.returncode == 0
+
+
+r_available = _check_r_available()
+pytestmark = pytest.mark.skipif(not r_available, reason="Rscript or required Bioconductor packages not available")
 
 
 def run_r_script(script_code: str):
