@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 0.11.0
+
+- Migrate to scikit-build, support windows builds.
+
 ## Version 0.10.0 - 0.10.7
 
 - Added methods to write to RDS/RData files.

@@ -55,3 +55,9 @@ MANIFEST
 
 extern/rds2cpp*
 src/rds2py/lib/parser.cpp
+
+# mypy, ruff, etc
+.mypy_cache/
+.ruff_cache/
+.pyre/
+wheelhouse/

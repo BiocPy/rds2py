@@ -1,23 +1,174 @@
 [build-system]
-# AVOID CHANGING REQUIRES: IT WILL BE UPDATED BY PYSCAFFOLD!
-requires = ["setuptools>=46.1.0", "setuptools_scm[toml]>=5", "cmake", "pybind11", "numpy"]
-build-backend = "setuptools.build_meta"
+requires = [
+    "scikit-build-core>=0.10",
+    "setuptools-scm>=8",
+    "pybind11",
+]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "rds2py"
+dynamic = [
+    "version",
+]
+description = "Parse and save Python objects as RDS or RData files"
+readme = "README.md"
+authors = [
+    { name = "Jayaram Kancherla", email = "jayaram.kancherla@gmail.com" },
+]
+license = "MIT"
+license-files = [
+    "LICENSE.txt",
+]
+requires-python = ">=3.10"
+keywords = [
+    "biocpy",
+    "bioinformatics",
+    "rds",
+    "rdata",
+    "bioconductor",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy",
+    "biocutils>=0.4.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/BiocPy/rds2py"
+Documentation = "https://biocpy.github.io/rds2py/"
+Source = "https://github.com/BiocPy/rds2py"
+"Bug Tracker" = "https://github.com/BiocPy/rds2py/issues"
+
+[project.optional-dependencies]
+optional = [
+    "hdf5array",
+    "scipy",
+    "biocframe",
+    "genomicranges>=0.8.4",
+    "summarizedexperiment>=0.6.5",
+    "singlecellexperiment>=0.6.2",
+    "multiassayexperiment>=0.6.0",
+    "compressed_lists>=0.4.6",
+    "iranges",
+]
+testing = [
+    "pytest",
+    "pytest-cov",
+    "hdf5array",
+    "scipy",
+    "biocframe",
+    "genomicranges>=0.8.4",
+    "summarizedexperiment>=0.6.5",
+    "singlecellexperiment>=0.6.2",
+    "multiassayexperiment>=0.6.0",
+    "compressed_lists>=0.4.6",
+    "iranges",
+]
+
+[tool.scikit-build]
+build.verbose = true
+install.components = [
+    "python",
+]
+wheel.packages = [
+    "src/rds2py",
+]
+
+[[tool.dynamic-metadata]]
+field = "version"
+provider = "scikit_build_core.metadata.setuptools_scm"
 
 [tool.setuptools_scm]
-# See configuration details in https://github.com/pypa/setuptools_scm
 version_scheme = "no-guess-dev"
+fallback_version = "0.1.0"
+
+[tool.cibuildwheel]
+build-verbosity = 1
+skip = [
+    "pp*",
+    "*-musllinux_*",
+    "*-win32",
+]
+test-extras = [
+    "testing",
+]
+test-command = "pytest {project}/tests"
+
+[tool.cibuildwheel.linux]
+archs = [
+    "x86_64",
+    "aarch64",
+]
 
 [tool.ruff]
 line-length = 120
-src = ["src"]
-# exclude = ["tests"]
-extend-ignore = ["F821"]
+src = [
+    "src",
+]
+exclude = [
+    "tests",
+    "docs",
+]
 
-[tool.ruff.pydocstyle]
+[tool.ruff.lint]
+extend-ignore = [
+    "F821",
+]
+
+[tool.ruff.lint.pydocstyle]
 convention = "google"
 
-[tool.ruff.per-file-ignores]
-"__init__.py" = ["E402", "F401"]
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = [
+    "E402",
+    "F401",
+]
 
-[tool.black]
-force-exclude = "__init__.py"
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = 20
+
+[tool.mypy]
+strict = true
+
+[tool.pytest.ini_options]
+addopts = "--cov=rds2py --cov-report term-missing"
+testpaths = [
+    "tests",
+]
+
+[tool.coverage.run]
+branch = true
+source = [
+    "rds2py",
+]
+omit = [
+    "tests/*",
+]
+
+[tool.bandit]
+exclude_dirs = [
+    "tests",
+]
+skips = [
+    "B110",
+]

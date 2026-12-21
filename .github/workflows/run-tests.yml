@@ -28,49 +28,65 @@ jobs:
   test:
     strategy:
       matrix:
-        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        which-python: ['oldest', 'latest']
         platform:
           - ubuntu-latest
           - macos-latest
-          # - windows-latest
+          - windows-latest
+        build-type: ['default']
+        include:
+          - platform: ubuntu-latest
+            which-python: 'latest'
+            build-type: 'no-gil'
+          - platform: macos-latest
+            which-python: 'latest'
+            build-type: 'no-gil'
+
     runs-on: ${{ matrix.platform }}
-    name: Python ${{ matrix.python }}, ${{ matrix.platform }}
+    name: Python ${{ matrix.which-python }} (${{ matrix.build-type }}), ${{ matrix.platform }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
-        id: setup-python
+      - name: Find supported Python
+        uses: BiocPy/find-supported-python@v1
+        id: find-version
         with:
-          python-version: ${{ matrix.python }}
+          which: ${{ matrix.which-python }}
 
-      - name: Get latest CMake
-        uses: lukka/get-cmake@latest
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ format('{0}{1}', steps.find-version.outputs.version, case(matrix.build-type == 'no-gil', 't', '')) }}
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install tox coverage
+      - name: Install tox
+        run: python -m pip install tox coverage
 
       - name: Run tests
+        if: ${{ matrix.build-type != 'no-gil' }}
         run: >-
-          pipx run --python '${{ steps.setup-python.outputs.python-path }}'
           tox
-          -- -rFEx --durations 10 --color yes --cov --cov-branch --cov-report=xml  # pytest args
+          -- -rFEx --durations 10 --color yes --cov=rds2py --cov-branch --cov-report=xml
+
+      - name: Run tests (no-gil)
+        if: ${{ matrix.build-type == 'no-gil' }}
+        run: >-
+          tox -e no-gil
+          -- -rFEx --durations 10 --color yes --cov=rds2py --cov-branch --cov-report=xml
 
       - name: Check for codecov token availability
         id: codecov-check
         shell: bash
         run: |
-          if [ ${{ secrets.CODECOV_TOKEN }} != '' ]; then
+          if [ "${{ secrets.CODECOV_TOKEN }}" != "" ]; then
             echo "codecov=true" >> $GITHUB_OUTPUT;
           else
             echo "codecov=false" >> $GITHUB_OUTPUT;
           fi
 
       - name: Upload coverage reports to Codecov with GitHub Action
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         if: ${{ steps.codecov-check.outputs.codecov == 'true' }}
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
           slug: ${{ github.repository }}
-          flags: ${{ matrix.platform }} - py${{ matrix.python }}
+          flags: ${{ matrix.platform }} - py${{ steps.find-version.outputs.version }}-${{ matrix.build-type }}
