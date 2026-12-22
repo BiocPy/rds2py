@@ -31,7 +31,7 @@ jobs:
           which: 'oldest'
 
       - name: Build wheels
-        uses: pypa/cibuildwheel@v4.3
+        uses: pypa/cibuildwheel@v4.4
         env:
           CIBW_PROJECT_REQUIRES_PYTHON: ${{ format('>={0}', steps.find-version.outputs.version) }}
 
