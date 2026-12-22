@@ -1,6 +1,6 @@
 [build-system]
 requires = [
-    "scikit-build-core>=0.10",
+    "scikit-build-core>=1.2.0",
     "setuptools-scm>=8",
     "pybind11",
 ]
