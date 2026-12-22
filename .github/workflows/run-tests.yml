@@ -54,7 +54,7 @@ jobs:
           which: ${{ matrix.which-python }}
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ format('{0}{1}', steps.find-version.outputs.version, case(matrix.build-type == 'no-gil', 't', '')) }}
 
