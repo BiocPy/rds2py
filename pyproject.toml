@@ -49,7 +49,7 @@ classifiers = [
 ]
 dependencies = [
     "numpy",
-    "biocutils>=0.4.1",
+    "biocutils>=0.5.2",
 ]
 
 [project.urls]
